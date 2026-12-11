@@ -4,6 +4,7 @@ import { CommonDataService } from '../../../../services/CommonDataService';
 import ArticlePageClient from '../../../../components/ArticlePageClient';
 import { extractBookmarkUrls } from '../../../../lib/markdown/extract-urls';
 import { getOGPBatch } from '../../../../lib/markdown/ogp-cache';
+import { NOINDEX_SLUGS } from '../../../../lib/noindex-slugs';
 
 // 静的パスを生成（App Routerでは generateStaticParams）
 export async function generateStaticParams() {
@@ -45,6 +46,7 @@ export async function generateMetadata({
       alternates: {
         canonical: `/blog/posts/${id}`,
       },
+      robots: NOINDEX_SLUGS.has(id) ? { index: false, follow: true } : undefined,
       openGraph: {
         title: article.title,
         description,

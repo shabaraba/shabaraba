@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { CommonDataService } from '../services/CommonDataService';
+import { NOINDEX_SLUGS } from '../lib/noindex-slugs';
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://shaba.dev').replace(/\/$/, '');
 const POSTS_PER_PAGE = 10;
@@ -45,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/privacy`,
-      lastModified: new Date('2025-01-05'),
+      lastModified: new Date('2026-12-11'),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
@@ -61,6 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   for (const post of posts) {
+    if (NOINDEX_SLUGS.has(post.slug)) continue;
     entries.push({
       url: `${SITE_URL}/blog/posts/${post.slug}`,
       lastModified: toDate(post.updatedAt || post.publishedAt) || latestPostDate,
