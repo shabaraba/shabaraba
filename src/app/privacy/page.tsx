@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <PortfolioLayout>
       <div className={styles.privacyContainer}>
         <h1 className={styles.title}>プライバシーポリシー</h1>
-        <p className={styles.lastUpdated}>最終更新日：2025年1月5日</p>
+        <p className={styles.lastUpdated}>最終更新日：2026年12月11日</p>
 
         <section className={styles.section}>
           <h2>1. はじめに</h2>
@@ -75,8 +75,48 @@ export default function PrivacyPage() {
           </p>
         </section>
 
+
         <section className={styles.section}>
-          <h2>6. 第三者への情報提供</h2>
+          <h2>6. 広告配信について（Google AdSense）</h2>
+          <p>
+            当サイトでは、第三者配信事業者である Google およびそのパートナーが提供する
+            広告配信サービス「Google AdSense」を利用しています。
+          </p>
+          <p>
+            Google を含む第三者配信事業者は、Cookie を使用して、ユーザーが当サイトや
+            他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。
+            Google が広告 Cookie を使用することにより、Google とそのパートナーは、
+            ユーザーの当サイトや他のサイトへのアクセス情報に基づいて、適切な広告を
+            ユーザーに表示できます。
+          </p>
+          <p>
+            ユーザーは、
+            <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className={styles.link}>
+              Google の広告設定
+            </a>
+            でパーソナライズ広告を無効にできます。また、第三者配信事業者による Cookie の
+            使用については、
+            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className={styles.link}>
+              aboutads.info
+            </a>
+            にアクセスして無効にできます。Cookie を無効にした場合でも広告は表示されますが、
+            ユーザーの興味・関心に基づくパーソナライズは行われません。
+          </p>
+          <p>
+            Google によるデータの取り扱いについては、
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={styles.link}>
+              Google のプライバシーポリシー
+            </a>
+            および
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={styles.link}>
+              「Google のサービスを使用するサイトやアプリから収集した情報の Google による使用」
+            </a>
+            をご確認ください。
+          </p>
+        </section>
+
+        <section className={styles.section}>
+          <h2>7. 第三者への情報提供</h2>
           <p>
             当サイトは、法律で要求される場合を除き、収集した個人情報を第三者に
             提供することはありません。
@@ -84,7 +124,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={styles.section}>
-          <h2>7. 外部リンク</h2>
+          <h2>8. 外部リンク</h2>
           <p>
             当サイトには、外部サイトへのリンクが含まれている場合があります。
             これらの外部サイトのプライバシーポリシーについては、当サイトは責任を負いません。
@@ -92,7 +132,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={styles.section}>
-          <h2>8. プライバシーポリシーの変更</h2>
+          <h2>9. プライバシーポリシーの変更</h2>
           <p>
             当サイトは、必要に応じて本プライバシーポリシーを変更することがあります。
             変更後のプライバシーポリシーは、当サイトに掲載した時点で効力を生じるものとします。
@@ -100,7 +140,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={styles.section}>
-          <h2>9. セキュリティ</h2>
+          <h2>10. セキュリティ</h2>
           <p>
             当サイトは、収集した情報の安全性を確保するため、適切な技術的および
             組織的なセキュリティ対策を実施しています。
@@ -108,7 +148,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={styles.section}>
-          <h2>10. データ保護</h2>
+          <h2>11. データ保護</h2>
           <p>
             当サイトは、収集した個人情報を適切に管理し、不正アクセス、紛失、
             破壊、改ざん、漏洩などから保護するよう努めます。
@@ -116,7 +156,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className={styles.section}>
-          <h2>11. お問い合わせ</h2>
+          <h2>12. お問い合わせ</h2>
           <p>
             本プライバシーポリシーに関するご質問やご意見は、以下の連絡先までお願いします。
           </p>
