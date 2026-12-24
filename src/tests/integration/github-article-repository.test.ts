@@ -3,15 +3,19 @@
  *
  * 環境変数設定:
  * ARTICLE_SOURCE=github
- * GITHUB_TOKEN=<optional>
+ * GITHUB_TOKEN=<required: GraphQL API は認証が必須。未設定ならスキップ>
  *
  * 実行方法:
- * ARTICLE_SOURCE=github npm test -- src/tests/integration/github-article-repository.test.ts
+ * ARTICLE_SOURCE=github GITHUB_TOKEN=... pnpm test src/tests/integration/github-article-repository.test.ts
+ *
+ * @jest-environment node
  */
 
 import { GitHubArticleRepository } from '../../core/implementations/github/GitHubArticleRepository';
 
-describe('GitHubArticleRepository Integration Test', () => {
+const describeWithGitHubToken = process.env.GITHUB_TOKEN ? describe : describe.skip;
+
+describeWithGitHubToken('GitHubArticleRepository Integration Test', () => {
   let repository: GitHubArticleRepository;
 
   beforeAll(() => {

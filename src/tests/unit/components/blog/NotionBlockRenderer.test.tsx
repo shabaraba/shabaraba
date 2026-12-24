@@ -79,22 +79,20 @@ describe('NotionBlockRenderer', () => {
     ];
 
     render(<NotionBlockRenderer blocks={blocks} />);
-    expect(screen.getByText('Unsupported block type: unsupported')).toBeInTheDocument();
+    expect(screen.getByText('サポートされていないブロック')).toBeInTheDocument();
   });
 
-  it('should display a fallback for embed block type', () => {
+  it('should display a fallback for an embed block without URL', () => {
     const blocks = [
       {
         id: 'embed1',
         type: 'embed', // 埋め込みブロック
-        embed: {
-          url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
-        }
+        embed: {}
       }
     ];
 
     render(<NotionBlockRenderer blocks={blocks} />);
-    expect(screen.getByText('Unsupported block type: embed')).toBeInTheDocument();
+    expect(screen.getByText('Invalid embed block: missing URL')).toBeInTheDocument();
   });
 
   it('should render a bookmark block correctly', () => {
@@ -123,30 +121,16 @@ describe('NotionBlockRenderer', () => {
     expect(link).toHaveAttribute('href', 'https://www.example.com');
   });
 
-  it('should display a fallback for toggle block type', () => {
+  it('should display a fallback for a toggle block without toggle data', () => {
     const blocks = [
       {
         id: 'toggle1',
-        type: 'toggle', // トグルブロック
-        toggle: {
-          rich_text: [{ plain_text: 'Toggle content', annotations: {} }],
-          children: {
-            results: [
-              {
-                id: 'toggle_child1',
-                type: 'paragraph',
-                paragraph: {
-                  rich_text: [{ plain_text: 'Toggle child content', annotations: {} }]
-                }
-              }
-            ]
-          }
-        }
+        type: 'toggle' // トグルブロック
       }
     ];
 
     render(<NotionBlockRenderer blocks={blocks} />);
-    expect(screen.getByText('Unsupported block type: toggle')).toBeInTheDocument();
+    expect(screen.getByText('Invalid toggle block: missing toggle data')).toBeInTheDocument();
   });
 
   // ===== 将来の実装のためのより詳細なテストケース =====
