@@ -3,19 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import PortfolioLayout from './PortfolioLayout';
 import OGPImage from './OGPImage';
-import ProjectModal from './ProjectModal';
+import SoloProjects from './projects/SoloProjects';
 import ArticlesSection from './ArticlesSection';
 import { IPageHead } from '../core/types/NotionPageApiResponses';
 import styles from '../styles/Home.module.css';
-
-interface Project {
-  id: string;
-  title: string;
-  description: string;
-  projectUrl: string;
-  tags: string[];
-  category: 'personal' | 'work';
-}
 
 interface Job {
   id: string;
@@ -35,66 +26,6 @@ interface Job {
 interface HomePageProps {
   latestArticles: IPageHead[];
 }
-
-const projects: Project[] = [
-  // 個人開発
-  {
-    id: 'in-grok-mind',
-    title: 'Grokの気持ち',
-    description: 'AI-powered thinking tool that helps organize and develop ideas',
-    projectUrl: 'https://in-grok-mind.shaba.dev',
-    tags: ['AI', 'React', 'TypeScript'],
-    category: 'personal',
-  },
-  {
-    id: 'braindump',
-    title: 'BrainDump',
-    description: 'Quick note-taking app for capturing fleeting thoughts',
-    projectUrl: 'https://braindump.shaba.dev',
-    tags: ['React', 'Note-taking', 'PWA'],
-    category: 'personal',
-  },
-  {
-    id: 'honnyasan',
-    title: 'Honnyasan',
-    description: 'Book management and reading tracker application',
-    projectUrl: 'https://honnyasan.shaba.dev',
-    tags: ['React', 'Books', 'Tracking'],
-    category: 'personal',
-  },
-  {
-    id: 'realtime-qr',
-    title: 'Realtime QR Generator',
-    description: 'Generate QR codes in real-time with various customization options',
-    projectUrl: 'https://from-garage.github.io/realtime-qr-generator',
-    tags: ['JavaScript', 'QR Code', 'Tools'],
-    category: 'personal',
-  },
-  {
-    id: 'devtools-mcp',
-    title: 'DevTools MCP',
-    description: 'Model Context Protocol server for development tools integration',
-    projectUrl: 'https://github.com/shabaraba/devtools-mcp',
-    tags: ['TypeScript', 'MCP', 'Developer Tools'],
-    category: 'personal',
-  },
-  {
-    id: 'yozakura-nvim',
-    title: 'Yozakura.nvim',
-    description: 'A beautiful Neovim colorscheme inspired by cherry blossoms at night',
-    projectUrl: 'https://github.com/shabaraba/yozakura.nvim',
-    tags: ['Neovim', 'Lua', 'Colorscheme'],
-    category: 'personal',
-  },
-  {
-    id: 'pile-nvim',
-    title: 'Pile.nvim',
-    description: 'Neovim plugin for managing and organizing code snippets',
-    projectUrl: 'https://github.com/shabaraba/pile.nvim',
-    tags: ['Neovim', 'Lua', 'Plugin'],
-    category: 'personal',
-  },
-];
 
 const jobs: Job[] = [
   {
@@ -141,19 +72,7 @@ const jobs: Job[] = [
 ];
 
 const HomePageClient: React.FC<HomePageProps> = ({ latestArticles }) => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [showScrollIndicator, setShowScrollIndicator] = useState(true);
-
-  const openModal = (project: Project) => {
-    setSelectedProject(project);
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setSelectedProject(null);
-  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -183,9 +102,9 @@ const HomePageClient: React.FC<HomePageProps> = ({ latestArticles }) => {
             Web Developer & Solopreneur
           </p>
           <div className={styles.introduction}>
-            <p>開発に関わるあらゆることが好きです。</p>
-            <p>本業の傍らで、個人開発にも勤しんでいます。</p>
-            <p>情熱を持って、本当にほしいと思えるアプリケーション開発を目指しています。</p>
+            <p>2児の父で、エンジニアです。</p>
+            <p>自分の開発環境をいじるのが好きで、</p>
+            <p>気づくと道具を作っています。</p>
           </div>
           
         </section>
@@ -311,38 +230,7 @@ const HomePageClient: React.FC<HomePageProps> = ({ latestArticles }) => {
         <section id="works" className={styles.section}>
           <div className={styles.sectionContent}>
             <h2 className={styles.sectionTitle}>Solo Projects</h2>
-            
-            {/* 個人開発 */}
-            <div className={styles.worksCategory}>
-              <div className={styles.gallery}>
-                {projects.filter(project => project.category === 'personal').map((project) => (
-                  <div
-                    key={project.id}
-                    className={styles.projectCard}
-                    onClick={() => openModal(project)}
-                  >
-                    <div className={styles.imageContainer}>
-                      <OGPImage
-                        url={project.projectUrl}
-                        alt={project.title}
-                        className={styles.projectImage}
-                      />
-                    </div>
-                    <div className={styles.projectContent}>
-                      <h3 className={styles.projectTitle}>{project.title}</h3>
-                      <p className={styles.projectDescription}>{project.description}</p>
-                      <div className={styles.tags}>
-                        {project.tags.map((tag) => (
-                          <span key={tag} className={styles.tag}>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <SoloProjects />
           </div>
         </section>
 
@@ -424,15 +312,6 @@ const HomePageClient: React.FC<HomePageProps> = ({ latestArticles }) => {
             </div>
           </div>
         </section>
-
-        {/* Project Modal */}
-        {selectedProject && (
-          <ProjectModal
-            project={selectedProject}
-            isOpen={isModalOpen}
-            onClose={closeModal}
-          />
-        )}
 
         {/* Scroll Indicator - Global */}
         {showScrollIndicator && (
