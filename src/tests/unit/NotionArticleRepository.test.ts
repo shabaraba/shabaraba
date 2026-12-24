@@ -1,3 +1,6 @@
+/**
+ * @jest-environment node
+ */
 import { NotionArticleRepository } from '../../../src/core/implementations/notion/NotionArticleRepository';
 import { Client } from '@notionhq/client';
 
@@ -35,7 +38,7 @@ describe('NotionArticleRepository', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     repository = new NotionArticleRepository();
-    mockClient = (Client as jest.Mock).mock.instances[0];
+    mockClient = (Client as jest.Mock).mock.results[0].value;
   });
 
   describe('getArticleBySlug', () => {
