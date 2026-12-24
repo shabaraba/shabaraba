@@ -1,4 +1,4 @@
-import { renderHook } from '@testing-library/react-hooks';
+import { renderHook } from '@testing-library/react';
 import { useConfig } from '../../../config/useConfig';
 import * as configModule from '../../../config/config';
 

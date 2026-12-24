@@ -1,16 +1,6 @@
-import * as fs from 'fs';
-import * as path from 'path';
-import * as TOML from '@iarna/toml';
-import { getConfig, getAllConfig } from '../../../config/config';
-
-jest.mock('fs');
-jest.mock('path');
-jest.mock('@iarna/toml');
-
-// Mock window object for tests
-const originalWindow = global.window;
-delete global.window;
-
+/**
+ * @jest-environment node
+ */
 describe('config', () => {
   const mockConfig = {
     site: {
@@ -31,7 +21,7 @@ describe('config', () => {
 
   beforeEach(() => {
     // Reset all mocks
-    jest.resetAllModules();
+    jest.resetModules();
     jest.clearAllMocks();
 
     // Mock require to return mock config
@@ -50,7 +40,7 @@ describe('config', () => {
 
   afterEach(() => {
     jest.resetModules();
-    if (originalWindow) global.window = originalWindow;
+    delete (global as any).window;
   });
 
   // Re-import to utilize mocks
@@ -104,6 +94,38 @@ describe('config', () => {
       // Get entire config
       const config = configModule.getAllConfig();
       expect(config).toEqual(mockConfig);
+    });
+  });
+
+  describe('Error handling', () => {
+    function expectDefaultConfigWithWarning() {
+      const consoleSpy = jest.spyOn(console, 'warn').mockImplementation();
+
+      const configModule = reimportModule();
+
+      expect(configModule.getConfig('site.title')).toBe('Coffee Break Point');
+      expect(consoleSpy).toHaveBeenCalled();
+      consoleSpy.mockRestore();
+    }
+
+    test('should handle file read errors', () => {
+      jest.doMock('fs', () => ({
+        readFileSync: jest.fn(() => {
+          throw new Error('File not found');
+        }),
+      }));
+
+      expectDefaultConfigWithWarning();
+    });
+
+    test('should handle parsing errors', () => {
+      jest.doMock('@iarna/toml', () => ({
+        parse: jest.fn(() => {
+          throw new Error('Invalid TOML');
+        }),
+      }));
+
+      expectDefaultConfigWithWarning();
     });
   });
 
