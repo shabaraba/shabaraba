@@ -325,115 +325,11 @@
   font-family: var(--ui-font-family);
 }
 
-/* Works Section */
-.worksCategory {
-  margin-bottom: 4rem;
-}
-
-.worksCategory:last-child {
-  margin-bottom: 0;
-}
-
-.categoryTitle {
-  font-size: 1.8rem;
-  color: var(--accent-color);
-  font-family: var(--ui-font-family);
-  font-weight: 600;
-  margin-bottom: 2rem;
-  text-align: center;
-  position: relative;
-}
-
-.categoryTitle::after {
-  content: '';
-  position: absolute;
-  bottom: -0.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px;
-  height: 2px;
-  background: var(--accent-color);
-  opacity: 0.6;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.projectCard {
-  background: var(--content-bg-color);
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-  cursor: pointer;
-  text-decoration: none;
-  display: block;
-  border: 1px solid var(--sidebar-bg-color);
-  overflow: hidden;
-}
-
-.projectCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
-
-.imageContainer {
-  position: relative;
-  width: 100%;
-  height: 200px;
-  overflow: hidden;
-  background: var(--sidebar-bg-color);
-}
-
 .projectImage {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.3s ease;
-}
-
-.projectCard:hover .projectImage {
-  transform: scale(1.02);
-}
-
-.projectContent {
-  padding: 1.5rem;
-}
-
-.projectTitle {
-  color: var(--heading-color);
-  font-size: 1.3rem;
-  margin-bottom: 0.5rem;
-  font-family: var(--ui-font-family);
-  font-weight: 600;
-}
-
-.projectDescription {
-  color: var(--text-color);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-bottom: 1rem;
-  opacity: 0.8;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.tag {
-  background: var(--sidebar-bg-color);
-  color: var(--accent-color);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-family: var(--ui-font-family);
-  font-weight: 500;
 }
 
 /* Contact Section */
@@ -658,11 +554,6 @@
 
   .jobCard.current .timelineDot {
     left: -0.875rem;
-  }
-
-  .gallery {
-    grid-template-columns: 1fr;
-    max-width: 100%;
   }
 
   .contactGrid {
