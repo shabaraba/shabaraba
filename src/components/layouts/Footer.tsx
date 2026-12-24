@@ -13,7 +13,7 @@ export default function Footer() {
   // 設定から文字列を取得
   const { getSetting } = useConfig();
   const poweredByText = getSetting('footer.powered_by_text', 'powered by');
-  const copyright = getSetting('footer.copyright', '©from-garage 2022 All Rights Reserved.');
+  const copyright = getSetting('footer.copyright', '© 2026 ShabaDev');
   
   // 年数を動的に置換（2022を現在の年に）
   const copyrightWithYear = copyright.replace(/\d{4}/, currentYear.toString());
