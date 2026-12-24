@@ -1,9 +1,9 @@
 import { Metadata } from 'next';
-import PortfolioLayout from '../../components/PortfolioLayout';
+import PortfolioLayout from '../../../components/PortfolioLayout';
 import styles from './privacy.module.css';
 
 export const metadata: Metadata = {
-  title: 'プライバシーポリシー - Coffee Break Point',
+  title: 'プライバシーポリシー - ShabaDev',
   description: '当サイトにおける個人情報の取り扱いについて',
   alternates: {
     canonical: '/privacy',
@@ -15,12 +15,12 @@ export default function PrivacyPage() {
     <PortfolioLayout>
       <div className={styles.privacyContainer}>
         <h1 className={styles.title}>プライバシーポリシー</h1>
-        <p className={styles.lastUpdated}>最終更新日：2026年12月11日</p>
+        <p className={styles.lastUpdated}>最終更新日：2026年12月24日</p>
 
         <section className={styles.section}>
           <h2>1. はじめに</h2>
           <p>
-            Coffee Break Point（以下、「当サイト」）は、ユーザーのプライバシーを尊重し、
+            ShabaDev（代表：しゃば）は、運営するウェブサイト shaba.dev とブログ Coffee Break Point（以下、「当サイト」）において、ユーザーのプライバシーを尊重し、
             個人情報の保護に努めています。本プライバシーポリシーでは、当サイトにおける
             個人情報の取り扱いについて説明します。
           </p>

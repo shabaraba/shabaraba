@@ -62,7 +62,7 @@ const defaultConfig: SiteConfig = {
     },
   },
   footer: {
-    copyright: '©from-garage 2022 All Rights Reserved.',
+    copyright: '© 2026 ShabaDev',
     powered_by_text: 'powered by',
   },
   layout: {

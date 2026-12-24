@@ -1,8 +1,8 @@
 import React from 'react';
 import { Metadata, Viewport } from 'next';
-import { Providers } from '../components/Providers';
-import { GoogleAnalytics } from '../components/GoogleAnalytics';
-import '../styles/global.css';
+import { Providers } from '../../components/Providers';
+import { GoogleAnalytics } from '../../components/GoogleAnalytics';
+import '../../styles/global.css';
 
 export const metadata: Metadata = {
   title: {

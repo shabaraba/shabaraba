@@ -1,10 +1,10 @@
 import { Metadata } from 'next';
-import { ArticleServiceFactory } from '../../../../core/factories/ArticleServiceFactory';
-import { CommonDataService } from '../../../../services/CommonDataService';
-import ArticlePageClient from '../../../../components/ArticlePageClient';
-import { extractBookmarkUrls } from '../../../../lib/markdown/extract-urls';
-import { getOGPBatch } from '../../../../lib/markdown/ogp-cache';
-import { NOINDEX_SLUGS } from '../../../../lib/noindex-slugs';
+import { ArticleServiceFactory } from '../../../../../core/factories/ArticleServiceFactory';
+import { CommonDataService } from '../../../../../services/CommonDataService';
+import ArticlePageClient from '../../../../../components/ArticlePageClient';
+import { extractBookmarkUrls } from '../../../../../lib/markdown/extract-urls';
+import { getOGPBatch } from '../../../../../lib/markdown/ogp-cache';
+import { NOINDEX_SLUGS } from '../../../../../lib/noindex-slugs';
 
 // 静的パスを生成（App Routerでは generateStaticParams）
 export async function generateStaticParams() {

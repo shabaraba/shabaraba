@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
-import { CommonDataService } from '../../../../../services/CommonDataService';
-import HomePage from '../../../../../components/pages/HomePage';
+import { CommonDataService } from '../../../../../../services/CommonDataService';
+import HomePage from '../../../../../../components/pages/HomePage';
 
 const POSTS_PER_PAGE = 10;
 
